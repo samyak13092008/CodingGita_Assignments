@@ -261,3 +261,242 @@ console.log(findAverage(60, 75, 85));
 //a] Reusability: We can use a function multiple times without rewriting the code.
 //b] Easy Debugging: Functions help identify and fix errors easily.
 //c] Code Organization: Functions divide a large program into smaller and manageable parts.
+
+// Section 8: Function Scope
+
+//1
+// function showCity(){
+//     let city = "Ahmedabad";
+//     console.log(city);
+// }
+
+// showCity();
+
+// console.log(city);    ReferenceError: city is not defined
+
+// //2
+// let trainer = "CodingGita Mentor";
+
+// function displayTrainer(){
+//     console.log(trainer);
+// }
+
+// displayTrainer();
+
+// console.log(trainer);
+
+// //3
+// function demoScope() {
+//     let value = 50;
+//     console.log(value);
+// }
+
+// demoScope();
+
+// console.log(value);  //ReferenceError: value is not defined
+
+// //4
+// JavaScript follows this rule because of function scope. It protects local variables from being accessed or changed outside the function. It also prevents naming conflicts and makes programs easier to manage.
+
+// //5
+// If a global variable and a local variable have the same name, the function uses the local variable because it has priority inside that function.
+
+// // Section 9: Combining Function Concepts
+
+// //1
+// function generateMessage(name, score){
+//     if (score >= 40){
+//         return name + " has scored " + score + " and the result is Pass";
+//     }
+//     else{
+//         return name + " has scored " + score + " and the result is Fail";
+//     }
+// }
+
+// console.log(generateMessage("Aarav", 65));
+
+// //2
+// function billCalculator(item1, item2, item3){
+//     let total = item1 + item2 + item3;
+
+//     if (total >= 1000){
+//         return "Total = " + total + ", Discount Applied";
+//     }
+//     else{
+//         return "Total = " + total + ", No Discount";
+//     }
+// }
+
+// console.log(billCalculator(500, 300, 400));
+// console.log(billCalculator(200, 100, 300));
+
+// //3
+// function performanceReport(student, m1, m2, m3){
+//     let total = m1 + m2 + m3;
+//     let average = total / 3;
+
+//     if (average >= 80){
+//         return "Name: " + student +
+//               ", Total: " + total +
+//               ", Average: " + average +
+//               ", Remark: Excellent";
+//     }
+//     else{
+//         return "Name: " + student +
+//               ", Total: " + total +
+//               ", Average: " + average +
+//               ", Remark: Keep Improving";
+//     }
+// }
+
+// console.log(performanceReport("Aarav", 90, 85, 95));
+
+// //4
+// It is better because one function can handle all related tasks together. It makes the code easier to understand, reuse and maintain.
+
+// //5
+// Parameters allow us to give different inputs, conditions help make decisions and return gives the final result. Combining them makes code reusable, organized and easier to maintain.
+
+// //Section 10: Nested Functions
+
+// //1
+// function mainTask(){
+
+//     function helperTask(){
+//         return "Task completed successfully";
+//     }
+
+//     return helperTask();
+// }
+
+// console.log(mainTask());
+
+// //2
+// function calculateFinal(m1, m2){
+
+//     function getTotal(){
+//         return m1 + m2;
+//     }
+
+//     return "Final marks = " + getTotal();
+// }
+
+// console.log(calculateFinal(80, 90));
+
+// //3
+// function studentStatus(name, marks){
+
+//     function getGrade(){
+//         if (marks >= 80){
+//             return "A";
+//         }
+//         else if (marks >= 60){
+//             return "B";
+//         }
+//         else{
+//             return "C";
+//         }
+//     }
+
+//     return name + " has Grade " + getGrade();
+// }
+
+// console.log(studentStatus("Rohit", 65));
+
+// //4
+// The main advantage of nested functions is that they help organize related code together. We use nested functions when a small task is needed only inside another function.
+
+// //5
+// Yes, an inner function can access variables of its outer function. However, the outer function cannot directly access variables declared inside the inner function.
+
+// Assignment-on-scope.md
+
+// Section 1: What Is Scope?
+
+//1
+//city is declared in global scope.
+//country is declared inside the function.
+//Yes, both variables can be accessed inside display().
+
+//2
+var price = 500;
+function calculate(){
+    var tax = 50;
+    console.log(price + tax);
+}
+calculate(); //550
+console.log(price); //500
+
+//3
+var college = "ABC College";  //college : Global
+function student() {
+    var name = "Rahul";      //name : Function scope
+    var age = 20;             // age : Function scope
+}
+function teacher() {
+    var subject = "JavaScript";    // subject : Function scope
+}
+
+//4
+function first() {
+    var number = 100;
+}
+function second() {
+    console.log(number);
+}
+first();
+second();  //ReferenceError: number is not defined
+
+//5
+var name = "Aarav";
+
+function display(){
+    var age = 18;
+
+    console.log(name);
+    console.log(age);
+}
+
+display();
+console.log(name);
+
+// Section 2: Global Scope
+
+//6
+var game = "Cricket";
+function play() {
+    console.log("I like " + game);
+}
+play();  //I like Cricket
+console.log(game);  //Cricket
+
+//7
+var language = "English";
+function showLanguage() {
+    console.log(language);
+}
+function changeLanguage() {
+    language = "Gujarati";
+}
+showLanguage(); //English
+changeLanguage();  //Gujarati
+showLanguage();  //Gujarati
+console.log(language);  //The changeLanguage() function changes the global variable.
+
+//8
+function displayMarks() {
+    console.log(marks);
+}
+var marks = 75;
+displayMarks();  //75 => There is no error because the function is called after the global variable has been assigned the value 75.
+
+//9
+var color = "Red";
+function showColor() {
+    var message = "Favorite color: ";
+    console.log(message + color);
+}
+showColor();  //Favourite color: Red
+console.log(color); //Red
+console.log(message); //ReferenceError: message is not defined => The last statement causes an error because message is declared inside the function and cannot be accessed outside.
+
